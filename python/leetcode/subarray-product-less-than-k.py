@@ -1,22 +1,22 @@
 class Solution:
     def numSubarrayProductLessThanK(self, nums: list[int], k: int) -> int:
+        if k <= 1:
+            return 0
+
         start = 0
         end = 0
         count = 0
         product = 1
+
         while start <= end and end < len(nums):
             product *= nums[end]
-            if product < k:
-                count += 1
-                if end < len(nums) - 1:
-                    end += 1
-                else:
-                    product = nums[start]
-                    start += 1
-                    end = start
-            else:
-                product = 1
+
+            while product >= k:
+                product //= nums[start]
                 start += 1
-                end = start
+            
+            count += end - start + 1
+            end += 1
+
         return count
 
